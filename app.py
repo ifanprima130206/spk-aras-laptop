@@ -149,7 +149,7 @@ init_state()
 
 st.sidebar.title("SPK ARAS - Laptop")
 st.sidebar.caption(
-    "Pemilihan laptop mahasiswa Informatika untuk coding "
+    "SPK pemilihan laptop mahasiswa Informatika untuk kebutuhan coding "
     "dasar-menengah, budget maksimal Rp10 juta (pool DKID 7-<10 jt)."
 )
 halaman = st.sidebar.radio(
@@ -169,8 +169,9 @@ total_bobot = sum(float(k["Bobot (%)"]) for k in kriteria if str(k.get("Bobot (%
 if halaman == "Dashboard & Hasil":
     st.title("Dashboard & Hasil")
     st.write(
-        "Sistem pendukung keputusan memilih laptop terbaik untuk coding dasar-menengah "
-        "(budget maksimal Rp10 juta) berdasarkan **6 kriteria teknis** (Harga, Core, Thread, RAM, Storage, Baterai) dengan metode **ARAS**."
+        "Sistem pendukung keputusan pemilihan laptop mahasiswa Informatika untuk kebutuhan coding dasar-menengah "
+        "(budget maksimal Rp10 juta), membandingkan **6 kandidat laptop** pada **6 kriteria teknis objektif** "
+        "(Harga, Core, Thread, RAM, Storage, Baterai) dengan metode **ARAS**."
     )
 
     c1, c2, c3 = st.columns(3)
@@ -394,20 +395,22 @@ elif halaman == "Perhitungan ARAS":
         width="stretch",
     )
     st.subheader("2. Alternatif Optimal (A0)")
-    st.write("Benefit = nilai terbesar. Cost = nilai terkecil.")
+    st.latex(r"A_{0j} = \max_i x_{ij}\ \text{(Benefit)}, \qquad A_{0j} = \min_i x_{ij}\ \text{(Cost)}")
     st.dataframe(pd.DataFrame([hasil["A0"]], columns=nama_kolom, index=["A0"]), width="stretch")
     st.subheader("3. Matriks Normalisasi")
-    st.write("Benefit = nilai / A0. Cost = A0 / nilai.")
+    st.latex(r"\bar{x}_{ij} = \frac{x_{ij}}{A_{0j}}\ \text{(Benefit)}, \qquad \bar{x}_{ij} = \frac{A_{0j}}{x_{ij}}\ \text{(Cost)}")
     st.dataframe(
         pd.DataFrame(hasil["normalised"], index=alts, columns=nama_kolom).round(4),
         width="stretch",
     )
     st.subheader("4. Matriks Terbobot (Normalisasi x Bobot)")
+    st.latex(r"D_{ij} = w_j \cdot \bar{x}_{ij}, \qquad w_j = \frac{W_j}{\sum_{k=1}^{n} W_k}")
     st.dataframe(
         pd.DataFrame(hasil["weighted"], index=alts, columns=nama_kolom).round(4),
         width="stretch",
     )
     st.subheader("5. Nilai Si, S0, dan Ki")
+    st.latex(r"S_i = \sum_{j=1}^{n} D_{ij}, \qquad K_i = \frac{S_i}{S_0}")
     st.write(f"Nilai S0 (A0) = **{hasil['S0']:.4f}**")
     df_si = pd.DataFrame({"Alternatif": alts, "Si": hasil["Si"], "Ki": hasil["Ki"]})
     st.dataframe(df_si.round(4), width="stretch", hide_index=True)
