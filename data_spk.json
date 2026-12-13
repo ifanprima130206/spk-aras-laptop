@@ -1,0 +1,98 @@
+{
+  "kriteria": [
+    {
+      "Kode": "C1",
+      "Kriteria": "Harga",
+      "Sifat": "Cost",
+      "Bobot (%)": 25.0
+    },
+    {
+      "Kode": "C2",
+      "Kriteria": "Core",
+      "Sifat": "Benefit",
+      "Bobot (%)": 10.0
+    },
+    {
+      "Kode": "C3",
+      "Kriteria": "Thread",
+      "Sifat": "Benefit",
+      "Bobot (%)": 10.0
+    },
+    {
+      "Kode": "C4",
+      "Kriteria": "RAM",
+      "Sifat": "Benefit",
+      "Bobot (%)": 20.0
+    },
+    {
+      "Kode": "C5",
+      "Kriteria": "Storage",
+      "Sifat": "Benefit",
+      "Bobot (%)": 15.0
+    },
+    {
+      "Kode": "C6",
+      "Kriteria": "Baterai",
+      "Sifat": "Benefit",
+      "Bobot (%)": 20.0
+    }
+  ],
+  "alternatif": [
+    "ASUS ExpertBook P1 P1403CVA-S63822WS",
+    "Acer Aspire Go 14 AG14-72P-571C",
+    "Axioo Hype 5 AMD X6 (16/256)",
+    "Polytron Luxia R5 PL14H1R5B G82H",
+    "Advan Workplus Heritage (8/512)",
+    "HP 14-ep0321TU (varian 8 GB)"
+  ],
+  "matriks": [
+    [
+      9000000.0,
+      6.0,
+      8.0,
+      8.0,
+      256.0,
+      42.0
+    ],
+    [
+      9900000.0,
+      10.0,
+      12.0,
+      8.0,
+      512.0,
+      53.0
+    ],
+    [
+      9250000.0,
+      6.0,
+      12.0,
+      16.0,
+      256.0,
+      58.0
+    ],
+    [
+      7199000.0,
+      6.0,
+      12.0,
+      8.0,
+      256.0,
+      52.2
+    ],
+    [
+      7674100.0,
+      6.0,
+      12.0,
+      8.0,
+      512.0,
+      60.0
+    ],
+    [
+      8400000.0,
+      6.0,
+      8.0,
+      8.0,
+      512.0,
+      41.0
+    ]
+  ]
+}
