@@ -389,28 +389,37 @@ elif halaman == "Perhitungan ARAS":
     if abs(total_bobot - 100.0) > 0.01:
         st.warning(f"Total bobot {total_bobot:.1f}% (belum 100%). Ki tetap dihitung relatif terhadap S0.")
 
-    st.subheader("1. Matriks Keputusan (X)")
-    st.dataframe(
-        pd.DataFrame(st.session_state["matriks"], index=alts, columns=nama_kolom),
-        width="stretch",
-    )
-    st.subheader("2. Alternatif Optimal (A0)")
+    st.subheader("1. Matriks Keputusan (X) dan Alternatif Optimal (A0)")
     st.latex(r"A_{0j} = \max_i x_{ij}\ \text{(Benefit)}, \qquad A_{0j} = \min_i x_{ij}\ \text{(Cost)}")
-    st.dataframe(pd.DataFrame([hasil["A0"]], columns=nama_kolom, index=["A0"]), width="stretch")
-    st.subheader("3. Matriks Normalisasi")
-    st.latex(r"\bar{x}_{ij} = \frac{x_{ij}}{A_{0j}}\ \text{(Benefit)}, \qquad \bar{x}_{ij} = \frac{A_{0j}}{x_{ij}}\ \text{(Cost)}")
     st.dataframe(
-        pd.DataFrame(hasil["normalised"], index=alts, columns=nama_kolom).round(4),
+        pd.DataFrame([hasil["A0"]] + st.session_state["matriks"], index=["A0 (Optimal)"] + alts, columns=nama_kolom),
         width="stretch",
     )
-    st.subheader("4. Matriks Terbobot (Normalisasi x Bobot)")
-    st.latex(r"D_{ij} = w_j \cdot \bar{x}_{ij}, \qquad w_j = \frac{W_j}{\sum_{k=1}^{n} W_k}")
+    st.subheader("2. Matriks Normalisasi")
+    st.latex(
+        r"\bar{x}_{ij} = \frac{x_{ij}}{\sum_{i=0}^{m} x_{ij}}\ \text{(Benefit)}, \qquad "
+        r"x^*_{ij} = \frac{1}{x_{ij}},\ \bar{x}_{ij} = \frac{x^*_{ij}}{\sum_{i=0}^{m} x^*_{ij}}\ \text{(Cost)}"
+    )
     st.dataframe(
-        pd.DataFrame(hasil["weighted"], index=alts, columns=nama_kolom).round(4),
+        pd.DataFrame(
+            [hasil["normalised_a0"]] + hasil["normalised"],
+            index=["A0 (Optimal)"] + alts,
+            columns=nama_kolom,
+        ).round(4),
         width="stretch",
     )
-    st.subheader("5. Nilai Si, S0, dan Ki")
-    st.latex(r"S_i = \sum_{j=1}^{n} D_{ij}, \qquad K_i = \frac{S_i}{S_0}")
-    st.write(f"Nilai S0 (A0) = **{hasil['S0']:.4f}**")
+    st.subheader("3. Matriks Normalisasi Terbobot (D)")
+    st.latex(r"\hat{x}_{ij} = \bar{x}_{ij} \cdot w_j, \qquad w_j = \frac{W_j}{\sum_{k=1}^{n} W_k}")
+    st.dataframe(
+        pd.DataFrame(
+            [hasil["weighted_a0"]] + hasil["weighted"],
+            index=["A0 (Optimal)"] + alts,
+            columns=nama_kolom,
+        ).round(4),
+        width="stretch",
+    )
+    st.subheader("4. Nilai Optimalisasi (Si), S0, dan Tingkat Peringkat (Ki)")
+    st.latex(r"S_i = \sum_{j=1}^{n} \hat{x}_{ij}, \qquad K_i = \frac{S_i}{S_0}")
+    st.write(f"Nilai S0 (A0) = **{hasil['S0']:.6f}**")
     df_si = pd.DataFrame({"Alternatif": alts, "Si": hasil["Si"], "Ki": hasil["Ki"]})
-    st.dataframe(df_si.round(4), width="stretch", hide_index=True)
+    st.dataframe(df_si.round(6), width="stretch", hide_index=True)
